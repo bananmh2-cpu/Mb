@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الزراعة في الأردن - ثلاثي الأبعاد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ====== إعدادات عامة ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    direction: rtl;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ====== خلفية أوراق الخريف (CSS + JS) ====== */
+#leaves-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.leaf {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(to bottom right, #e67e22, #d35400);
+    border-radius: 5px 20px 5px 20px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        top: 110%;
+        transform: translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ====== HEADER ====== */
+header {
+    background: linear-gradient(135deg, #1b5e20, #4caf50);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+    border-bottom-left-radius: 50% 20px;
+    border-bottom-right-radius: 50% 20px;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: popIn 1s ease-out;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8) translateY(-20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ====== NAV ====== */
+nav {
+    display: flex;
+    justify-content: center;
+    margin-top: -25px;
+    position: relative;
+    z-index: 20;
+}
+
+.nav-container {
+    background: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 15px;
+}
+
+nav button {
+    background: none;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+nav button:hover, nav button.active-btn {
+    background-color: #2e7d32;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ====== SECTIONS ====== */
+section {
+    display: none;
+    padding: 60px 10%;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: #2e7d32;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 4px;
+    background: #4caf50;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* ====== 3D CARDS STYLE ====== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    perspective: 1000px; /* Essential for 3D */
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg);
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.5);
+    backdrop-filter: blur(5px);
+}
+
+/* Inner content lift */
+.card h3 {
+    color: #2e7d32;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    transform: translateZ(20px); /* يبرز النص للخارج */
+}
+
+.card p {
+    color: #666;
+    line-height: 1.6;
+    transform: translateZ(10px); /* يبرز النص قليلاً */
+}
+
+/* About Section Text */
+.about-text {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    font-size: 1.2rem;
+    line-height: 2;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    border-right: 5px solid #2e7d32;
+}
+
+/* ====== FOOTER ====== */
+footer {
+    background-color: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    header h1 { font-size: 2rem; }
+    h2 { font-size: 1.8rem; }
+    .nav-container { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- حاوية الأوراق المتساقطة -->
+<div id="leaves-container"></div>
+
+<header>
+    <h1>الزراعة في الأردن</h1>
+    <p>دليل تفاعلي شامل حول الزراعة والأشجار والمحاصيل</p>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <button class="active-btn" onclick="showSection('about', this)">نبذة</button>
+        <button onclick="showSection('trees', this)">الأشجار</button>
+        <button onclick="showSection('crops', this)">المحاصيل</button>
+    </div>
+</nav>
+
+<section id="about" class="active">
+    <h2>🌱 واقع الزراعة</h2>
+    <div class="about-text">
+        تُعد الزراعة في الأردن من القطاعات الحيوية والاستراتيجية. 
+        تعتمد بشكل أساسي على <strong>الزراعة المروية</strong> في منطقة الأغوار (سلة غذاء الأردن)، 
+        و<strong>الزراعة البعلية</strong> في المرتفعات الجبلية والسهول.
+        <br><br>
+        يشتهر الأردن بزراعة الزيتون الذي يعتبر "الذهب الأخضر"، بالإضافة إلى الخضروات التي تُصدر للعديد من دول العالم.
+    </div>
+</section>
+
+<section id="trees">
+    <h2>🌳 الأشجار المناسبة</h2>
+    <div class="cards">
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>شجرة الزيتون</h3>
+            <p>تغطي حوالي 72% من المساحة المزروعة بالأشجار المثمرة. تتحمل الجفاف وتعيش لمئات السنين.</p>
+        </div>
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>نخيل التمر</h3>
+            <p>يزرع بكثرة في الأغوار والعقبة. يتميز بإنتاج "تمور المجهول" عالية الجودة عالمياً.</p>
+        </div>
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>الحمضيات</h3>
+            <p>تنتشر في الأغوار الشمالية والوسطى. تشمل البرتقال، الليمون، والكلمنتينا، وتحتاج لري دائم.</p>
+        </div>
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>اللوزيات والتفاحيات</h3>
+            <p>تنجح زراعتها في المرتفعات الجبلية (عجلون، جرش، الشوبك) لتوفر البرودة الشتوية اللازمة.</p>
+        </div>
+    </div>
+</section>
+
+<section id="crops">
+    <h2>🌾 المحاصيل الحقلية</h2>
+    <div class="cards">
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>القمح والشعير</h3>
+            <p>محاصيل استراتيجية تزرع بعلياً في سهول حوران ومادبا والكرك خلال موسم الشتاء.</p>
+        </div>
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>الخضروات الرئيسية</h3>
+            <p>الطماطم (البندورة)، الخيار، والباذنجان. يُزرع بعضها داخل البيوت البلاستيكية لضمان الإنتاج طوال العام.</p>
+        </div>
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>النباتات الطبية</h3>
+            <p>مثل الزعتر، الميرمية، والشيح. تجود زراعتها في البيئة الأردنية وتستخدم في الطب الشعبي والتصنيع.</p>
+        </div>
+        <div class="card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)">
+            <h3>الفراولة والبطيخ</h3>
+            <p>محاصيل صيفية وربيعية تزرع بكثرة في الأغوار والمناطق الصحراوية المروية.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 | بوابة الزراعة الأردنية الرقمية</p>
+</footer>
+
+<script>
+// ====== 1. التنقل بين الأقسام ======
+function showSection(id, btnElement) {
+    // إخفاء جميع الأقسام
+    document.querySelectorAll("section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    // إظهار القسم المطلوب
+    document.getElementById(id).classList.add("active");
+
+    // تحديث الزر النشط
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active-btn");
+    });
+    btnElement.classList.add("active-btn");
+}
+
+// ====== 2. تأثير البطاقات ثلاثية الأبعاد (3D Tilt) ======
+function tiltCard(e, card) {
+    const cardRect = card.getBoundingClientRect();
+    // حساب موقع الماوس داخل البطاقة
+    const x = e.clientX - cardRect.left; 
+    const y = e.clientY - cardRect.top;
+    
+    // حساب نقطة المنتصف
+    const centerX = cardRect.width / 2;
+    const centerY = cardRect.height / 2;
+    
+    // حساب زاوية الدوران (كلما ابتعدنا عن المركز زادت الزاوية)
+    // القسمة على رقم (مثل 10) لتقليل حدة الدوران
+    const rotateX = (centerY - y) / 10; 
+    const rotateY = (x - centerX) / 10;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+    card.style.boxShadow = `${-rotateY}px ${rotateX}px 20px rgba(0,0,0,0.1)`;
+}
+
+function resetCard(card) {
+    // إعادة البطاقة لوضعها الطبيعي عند خروج الماوس
+    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`;
+    card.style.boxShadow = `0 15px 35px rgba(0,0,0,0.1)`;
+}
+
+// ====== 3. تأثير تساقط أوراق الخريف ======
+function createLeaf() {
+    const container = document.getElementById('leaves-container');
+    const leaf = document.createElement('div');
+    leaf.classList.add('leaf');
+
+    // موقع عشوائي للبداية على المحور الأفقي
+    leaf.style.left = Math.random() * 100 + 'vw';
+    
+    // حجم عشوائي
+    const size = Math.random() * 15 + 10; // بين 10 و 25 بكسل
+    leaf.style.width = size + 'px';
+    leaf.style.height = size + 'px';
+
+    // مدة سقوط عشوائية (بين 5 و 12 ثانية)
+    const duration = Math.random() * 7 + 5;
+    leaf.style.animationDuration = duration + 's';
+
+    // ألوان خريفية عشوائية
+    const colors = ['#e67e22', '#d35400', '#f1c40f', '#c0392b', '#8e44ad'];
+    leaf.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+    // شكل عشوائي (تغيير الحدود لجعل الأوراق مختلفة)
+    leaf.style.borderRadius = `${Math.random()*50}% ${Math.random()*50}% ${Math.random()*50}% ${Math.random()*50}%`;
+
+    container.appendChild(leaf);
+
+    // حذف الورقة بعد انتهاء الحركة لتجنب بطء المتصفح
+    setTimeout(() => {
+        leaf.remove();
+    }, duration * 1000);
+}
+
+// إنشاء ورقة جديدة كل 400 جزء من الثانية
+setInterval(createLeaf, 400);
+
+</script>
+
+</body>
+</html>
